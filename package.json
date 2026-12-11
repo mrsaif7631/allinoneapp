@@ -1,0 +1,13 @@
+{
+  "name": "alam-traders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alam Traders multi-department store operations app",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

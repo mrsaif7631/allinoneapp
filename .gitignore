@@ -1,0 +1,3 @@
+node_modules/
+data/store-data.json
+data/store-data.json.*.tmp

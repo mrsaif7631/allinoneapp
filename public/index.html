@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Alam Traders — Store operations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Alam Traders home">
+        <span class="brand-mark">A<span>.</span></span>
+        <span class="brand-name">alam<span>traders</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-view="orders"><span class="nav-icon">▤</span> Orders & bills</button>
+        <button class="nav-link" data-view="branches"><span class="nav-icon">⌖</span> Branch network <span class="nav-count" id="branch-nav-count">36</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label">DEPARTMENTS</div>
+      <nav class="department-nav" aria-label="Filter by department">
+        <button class="department-link selected" data-department="all"><span class="dept-dot all-dot"></span> All departments</button>
+        <button class="department-link" data-department="medicine"><span class="dept-dot medicine-dot"></span> Medicine</button>
+        <button class="department-link" data-department="clothing"><span class="dept-dot clothing-dot"></span> Clothing</button>
+        <button class="department-link" data-department="food"><span class="dept-dot food-dot"></span> Food</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="india-badge"><span>IN</span><div><strong>India network</strong><small>28 states · 8 union territories</small></div></div>
+        <div class="user-profile">
+          <div class="avatar">AT</div>
+          <div class="user-copy"><strong>Alam Traders</strong><small>Head office</small></div>
+          <span class="profile-menu">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Alam Traders</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="avatar small-avatar" title="Head office">AT</button></div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="live-dot"></span> HEAD OFFICE DASHBOARD</div><h1 id="page-title">Good morning, Alam Traders<span class="heading-period">.</span></h1><p id="page-subtitle">A clear view of your orders, teams and business across India.</p></div>
+          <button class="button button-primary" id="new-order-button"><span class="plus">+</span> Create an order</button>
+        </div>
+
+        <div class="view-panel" id="overview-view">
+          <section class="metrics-grid" aria-label="Business summary">
+            <article class="metric-card"><div class="metric-top"><span>Customer sales</span><span class="metric-icon green-icon">₹</span></div><div class="metric-value" id="metric-revenue">₹0</div><div class="metric-note">Across all departments</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Net profit</span><span class="metric-icon purple-icon">↗</span></div><div class="metric-value" id="metric-profit">₹0</div><div class="metric-note">After product costs & commission</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Orders processed</span><span class="metric-icon amber-icon">▤</span></div><div class="metric-value" id="metric-orders">0</div><div class="metric-note">Customer bills created</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Active branches</span><span class="metric-icon blue-icon">⌖</span></div><div class="metric-value"><span id="metric-branches">0</span><span class="metric-total"> / <span id="metric-total-branches">36</span></span></div><div class="metric-note"><span id="metric-planned">36</span> branch locations waiting to launch</div></article>
+          </section>
+
+          <section class="department-section">
+            <div class="section-heading"><div><h2>Department performance</h2><p>Revenue and profit earned by each team</p></div><button class="text-button" data-open-view="orders">View all orders <span>→</span></button></div>
+            <div class="department-cards" id="department-cards"></div>
+          </section>
+
+          <section class="orders-section">
+            <div class="section-heading"><div><h2>Recent orders</h2><p>Your latest customer bills from across the network</p></div><button class="button button-secondary" id="recent-order-button">+ New order</button></div>
+            <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DEPARTMENT</th><th>BRANCH</th><th>FULFILLMENT</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="orders-table-body"></tbody></table><div class="empty-state" id="orders-empty"><div class="empty-icon">▤</div><strong>No orders yet</strong><span>Create your first order to see sales and department profit here.</span><button class="button button-secondary" data-create-order>Create an order</button></div></div>
+          </section>
+          <p class="commission-note"><span>i</span> Worker commission is calculated from positive gross profit and recorded as an internal expense. It is not added as a hidden fee to the customer bill.</p>
+        </div>
+
+        <div class="view-panel hidden" id="orders-view">
+          <section class="orders-section full-orders">
+            <div class="section-heading"><div><h2>Orders & customer bills</h2><p>Track each request from branch sourcing to purchase and customer delivery.</p></div><button class="button button-primary" data-create-order><span class="plus">+</span> Create an order</button></div>
+            <div class="filter-row"><span class="filter-caption">Showing</span><select id="orders-filter" aria-label="Filter orders by department"><option value="all">All departments</option><option value="medicine">Medicine</option><option value="clothing">Clothing</option><option value="food">Food</option></select><span class="filter-result" id="orders-count"></span></div>
+            <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DEPARTMENT</th><th>BRANCH</th><th>FULFILLMENT</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="all-orders-table-body"></tbody></table><div class="empty-state" id="all-orders-empty"><div class="empty-icon">▤</div><strong>No matching orders</strong><span>Orders created by your teams will appear here.</span></div></div>
+          </section>
+        </div>
+
+        <div class="view-panel hidden" id="branches-view">
+          <section class="branch-section">
+            <div class="section-heading"><div><h2>India branch network</h2><p>Plan and manage a local team in every state and union territory.</p></div><div class="branch-heading-actions"><div class="branch-summary"><span class="live-dot"></span><strong id="branch-live-summary">0 active</strong><span>·</span><span id="branch-planned-summary">36 planned</span></div><button class="button button-primary" id="add-branch-button"><span class="plus">+</span> Add a local branch</button></div></div>
+            <div class="branch-callout"><span class="callout-icon">⌖</span><div><strong>Built for local-market shopping</strong><p>Each branch can have a separate manager and worker team for medicine, clothing and food. The three example bazaars are ready to customize; other locations stay planned until your team details are added.</p></div></div>
+            <div class="branch-grid" id="branch-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="order-modal" role="presentation">
+    <section class="modal order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <div class="modal-header"><div><div class="eyebrow">CUSTOMER PURCHASE</div><h2 id="order-modal-title">Create an order</h2><p>Record supplier costs, customer prices and the team's commission.</p></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+      <form id="order-form">
+        <div class="form-grid">
+          <label>Department<select name="departmentId" id="order-department" required><option value="medicine">Medicine</option><option value="clothing">Clothing</option><option value="food">Food</option></select></label>
+          <label>Buying branch<select name="branchId" id="order-branch" required></select></label>
+          <label>Customer name<input name="customer" required maxlength="100" placeholder="Enter customer name"></label>
+          <label>Phone <span class="optional">(optional)</span><input name="customerPhone" maxlength="30" placeholder="+91"></label>
+        </div>
+        <div class="items-heading"><div><h3>Bill items</h3><span>Enter the purchase cost and customer price for each item.</span></div><button type="button" class="text-button" id="add-item-button">+ Add item</button></div>
+        <div class="item-list" id="item-list"></div>
+        <div class="form-grid commission-grid">
+          <label>Worker commission <span class="optional">(% of gross profit)</span><input name="commissionRate" type="number" min="0" max="100" step="0.5" value="5" required></label>
+          <div class="commission-explainer">Internal expense · not added to the customer's bill</div>
+        </div>
+        <div class="bill-preview"><div><span>Customer bill total</span><strong id="preview-total">₹0.00</strong></div><div><span>Est. team commission</span><strong id="preview-commission">₹0.00</strong></div><div><span>Est. department profit</span><strong id="preview-profit">₹0.00</strong></div></div>
+        <p class="form-error hidden" id="order-error" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close-modal>Cancel</button><button type="submit" class="button button-primary" id="save-order-button">Save order & create bill</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="team-modal" role="presentation">
+    <section class="modal team-modal" role="dialog" aria-modal="true" aria-labelledby="team-modal-title">
+      <div class="modal-header"><div><div class="eyebrow">BRANCH TEAM</div><h2 id="team-modal-title">Manage branch team</h2><p id="team-modal-subtitle"></p></div><button class="icon-button" data-close-modal aria-label="Close">×</button></div>
+      <form id="team-form">
+        <div class="form-grid">
+          <label id="team-state-field" class="hidden">State / union territory<select name="state" id="team-state"></select></label>
+          <label>Department<select name="departmentId" id="team-department"><option value="medicine">Medicine</option><option value="clothing">Clothing</option><option value="food">Food</option></select></label>
+          <label>Branch status<select name="status" id="team-status"><option value="planned">Planned</option><option value="active">Active</option></select></label>
+          <label>City<input name="city" id="team-city" required maxlength="80"></label>
+          <label>Local market<input name="market" id="team-market" required maxlength="100"></label>
+        </div>
+        <label class="stacked-label">Department manager<input name="manager" id="team-manager" maxlength="100" placeholder="Name of manager"></label>
+        <label class="stacked-label">Workers <span class="optional">one name per line</span><textarea name="workers" id="team-workers" rows="5" placeholder="Add each worker on a new line"></textarea></label>
+        <p class="team-form-note">Add real team details before marking a location active. A manager can be assigned separately for each department.</p>
+        <p class="form-error hidden" id="team-error" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close-modal>Cancel</button><button type="submit" class="button button-primary" id="save-team-button">Save team & branch</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="bill-modal" role="presentation">
+    <section class="modal bill-modal" role="dialog" aria-modal="true" aria-labelledby="bill-title">
+      <div class="modal-header bill-toolbar"><span class="eyebrow">CUSTOMER INVOICE</span><div><button class="button button-secondary" id="print-bill-button">Print bill</button><button class="icon-button" data-close-modal aria-label="Close">×</button></div></div>
+      <div id="bill-content"></div>
+    </section>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+</body>
+</html>
